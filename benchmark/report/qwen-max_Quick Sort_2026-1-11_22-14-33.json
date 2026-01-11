@@ -1,0 +1,15 @@
+{
+  "testCaseName": "Quick Sort",
+  "wrongStructure": false,
+  "modelName": "qwen-max",
+  "modelFrom": "api",
+  "timeCost": 7.39,
+  "testCaseOutput": "//$ 大侠快排，在江湖中寻找平衡之路。每件神器有其序，每颗心有其归处。\n//快排宗师，独步武林，一手快排刀法闻名遐迩。\n//初入江湖，先看自己是否已然无敌（数组为空或只有一人）\nfunction quickSort(arr) {\n  if (arr.length <= 1) return arr;\n  \n  //$ 定下盟主（中心点），以此点分界\n  const pivot = arr[0];\n  //左边弟子（小于盟主者皆入左盟）\n  const left = [];\n  //右边弟子（大于等于盟主者皆入右盟）\n  const right = [];\n  \n  //遍历天下英雄，分派弟子\n  for (let i = 1; i < arr.length; i++) {\n    if (arr[i] < pivot) {\n      //小于盟主者，入左营\n      left.push(arr[i]);\n    } else {\n      //否则，加入右营\n      right.push(arr[i]);\n    }\n  }\n  \n  //$ 递归分遣使者，再由盟主归位，完成快排大会的壮丽场面\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}",
+  "inputTokensCost": 0.0017383239999999999,
+  "outputTokensCost": 0.002986844,
+  "wuxiaKeywords": 8,
+  "codeCoverage": 9,
+  "styleConsistency": 9,
+  "readability": 8,
+  "creativity": 9
+}

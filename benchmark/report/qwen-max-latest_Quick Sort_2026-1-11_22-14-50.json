@@ -1,0 +1,15 @@
+{
+  "testCaseName": "Quick Sort",
+  "wrongStructure": false,
+  "modelName": "qwen-max-latest",
+  "modelFrom": "api",
+  "timeCost": 13.57,
+  "testCaseOutput": "function quickSort(arr) {\n  // 此乃江湖侠客初试阵法，倘若人群稀疏，无需多虑，当即放行\n  if (arr.length <= 1) return arr;\n\n  // 定下中军大将“pivot”，此乃阵眼，一切分合以此为凭\n  const pivot = arr[0];\n  // 左路军列队，收纳轻功矫健、身法迅捷者\n  const left = [];\n  // 右路军列队，收纳身重如山、气势如虹者\n  const right = [];\n\n  // 群雄逐鹿，江湖儿女各显身手，依次过招较量\n  for (let i = 1; i < arr.length; i++) {\n    // 若身姿灵巧，轻功超凡，则归入左路军\n    if (arr[i] < pivot) {\n      left.push(arr[i]);\n    } else {\n      // 若内力深厚，气沉丹田，则归入右路军\n      right.push(arr[i]);\n    }\n  }\n\n  // 归并天下英豪，重摆天地两仪大阵：左路军先行，后随中军主帅，右路军殿后\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}",
+  "inputTokensCost": 0.0017383239999999999,
+  "outputTokensCost": 0.003015656,
+  "wuxiaKeywords": 8,
+  "codeCoverage": 9,
+  "styleConsistency": 9,
+  "readability": 8,
+  "creativity": 9
+}

@@ -1,0 +1,15 @@
+{
+  "testCaseName": "Quick Sort",
+  "wrongStructure": false,
+  "modelName": "claude-sonnet-4-20250514",
+  "modelFrom": "api",
+  "timeCost": 13.85,
+  "testCaseOutput": "// 江湖传说，有一门绝世武学名为「快剑分影术」，能将混乱江湖重归秩序\nfunction quickSort(arr) {\n  // 若江湖中只有一人独行，或空无一人，则无需施展武功，直接归隐山林\n  if (arr.length <= 1) return arr;\n  \n  // 选定江湖盟主，以第一位侠客为尊，统领群雄\n  const pivot = arr[0];\n  // 设立左右两大阵营，准备分庭抗礼\n  const left = [];\n  const right = [];\n  \n  // 盟主威震四方，号令群雄各归其位，弱者居左，强者居右\n  for (let i = 1; i < arr.length; i++) {\n    // 若遇武功不及盟主之辈，当归入左翼阵营，甘居人下\n    if (arr[i] < pivot) {\n      left.push(arr[i]);\n    } else {\n      // 若遇武功超群或与盟主并驾齐驱之士，当入右翼阵营，傲视群雄\n      right.push(arr[i]);\n    }\n  }\n  \n  // 分而治之，递归施展神功，左右阵营各自重整门第，最终盟主居中，天下大定\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}",
+  "inputTokensCost": 0.020223,
+  "outputTokensCost": 0.046725,
+  "wuxiaKeywords": 9,
+  "codeCoverage": 9,
+  "styleConsistency": 9,
+  "readability": 8,
+  "creativity": 9
+}

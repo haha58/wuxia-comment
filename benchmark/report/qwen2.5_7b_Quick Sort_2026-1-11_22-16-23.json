@@ -1,0 +1,15 @@
+{
+  "testCaseName": "Quick Sort",
+  "wrongStructure": false,
+  "modelName": "qwen2.5:7b",
+  "modelFrom": "local",
+  "timeCost": 28.53,
+  "testCaseOutput": "// 江湖之中，高手林立。武林之中，比武者各有所长。\n// 今日吾等汇聚一处，只为寻求那一份真武侠风范。\nfunction quickSort(arr) {\n\n  // 入山之前，先过门槛，此乃大侠入门之基础。\n  if (arr.length <= 1) return arr;\n\n  // 武林中有名门正派，又有乱世邪魔，而今吾取一门左使乾坤。\n  const pivot = arr[0];\n  // 左手为正道侠士，守护正直之魂。\n  const left = [];\n  // 右手乃邪道反贼，然亦藏真义所在。\n  const right = [];\n\n  for (let i = 1; i < arr.length; i++) {\n    // 武功高强者方能洞悉敌人弱点。如入阵中，探敌虚实。\n    if (arr[i] < pivot) {\n      // 左使左掌护正道，正气凛然不可摧！\n      left.push(arr[i]);\n    } else {\n      // 右手暗藏机锋，化腐朽为神奇，暗含玄机。\n      right.push(arr[i]);\n    }\n  }\n\n  // 武学之中，师门所传招式各有不同，然其精神万古不变。\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}",
+  "inputTokensCost": 0,
+  "outputTokensCost": 0,
+  "wuxiaKeywords": 8,
+  "codeCoverage": 9,
+  "styleConsistency": 9,
+  "readability": 8,
+  "creativity": 7
+}

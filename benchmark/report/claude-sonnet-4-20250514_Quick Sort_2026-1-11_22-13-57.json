@@ -1,0 +1,15 @@
+{
+  "testCaseName": "Quick Sort",
+  "wrongStructure": false,
+  "modelName": "claude-sonnet-4-20250514",
+  "modelFrom": "api",
+  "timeCost": 13.02,
+  "testCaseOutput": "// 江湖传说，有一门绝世神功名为「分而治之大法」，能将纷乱江湖重新整理\n// 此功法乃武林至尊所创，专治天下不平之事\nfunction quickSort(arr) {\n  // 若江湖势力过于单薄，无需施展神功，直接归隐山林\n  if (arr.length <= 1) return arr;\n  \n  // 选定江湖盟主，以第一位英雄为基准，号令天下群雄\n  const pivot = arr[0];\n  // 建立左右两大门派，准备重新划分江湖势力\n  const left = [];\n  const right = [];\n  \n  // 遍历江湖各路英雄，按武功高低重新分配门派\n  for (let i = 1; i < arr.length; i++) {\n    // 若此英雄武功不及盟主，则归入左翼门派\n    if (arr[i] < pivot) {\n      left.push(arr[i]);\n    } else {\n      // 若此英雄武功胜过盟主，则归入右翼门派  \n      right.push(arr[i]);\n    }\n  }\n  \n  // 施展「分而治之大法」，左右门派各自修炼，最终三方合一，重塑江湖秩序\n  // 左翼门派先行整顿，盟主居中坐镇，右翼门派随后跟进，天下大定\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}",
+  "inputTokensCost": 0.020223,
+  "outputTokensCost": 0.050505,
+  "wuxiaKeywords": 8,
+  "codeCoverage": 9,
+  "styleConsistency": 9,
+  "readability": 8,
+  "creativity": 9
+}

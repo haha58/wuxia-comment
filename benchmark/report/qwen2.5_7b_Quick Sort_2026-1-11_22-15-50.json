@@ -1,0 +1,15 @@
+{
+  "testCaseName": "Quick Sort",
+  "wrongStructure": false,
+  "modelName": "qwen2.5:7b",
+  "modelFrom": "local",
+  "timeCost": 39.38,
+  "testCaseOutput": "// 独孤求败的神剑在手，独步江湖之中。\n//\n// 江湖中有一个秘密任务，寻找可以分割强敌之术。此招式名为快速排序\nfunction quickSort(arr) {\n  // 神匠无敌之秘籍《逆水寒》曰：一气化三清！此言即是指数组长度不超过1者皆为无用武之地。\n  if (arr.length <= 1) return arr;\n\n  // 领主萧峰所创招式，于刀光剑影中寻得精髓，此乃选定基线元素，作为排序依据\n  const pivot = arr[0];\n\n  // 李莫愁之绝情谷内练就的断肠刺与蛇足之功在此显神威，将数组左右一分为二\n  const left = [];\n  const right = [];\n\n  // 此招式源于峨嵋派中秘宗《雪山飞狐》，用于对敌人进行逐一攻破。\n  for (let i = 1; i < arr.length; i++) {\n    if (arr[i] < pivot) {\n      // 小龙女之玉女心经练到极致，轻功已可踏空而行\n      left.push(arr[i]);\n    } else {\n      // 峨嵋派掌门灭绝师太所创金刚不坏神功于此刻彰显威力，左右两阵不可有丝毫差池\n      right.push(arr[i]);\n    }\n  }\n\n  // 江湖传说中有此般高手，在左、右两军之中，可一言定胜负！此处便是使用此般招式之所在。\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}",
+  "inputTokensCost": 0,
+  "outputTokensCost": 0,
+  "wuxiaKeywords": 8,
+  "codeCoverage": 10,
+  "styleConsistency": 8,
+  "readability": 7,
+  "creativity": 9
+}

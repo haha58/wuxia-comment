@@ -1,0 +1,15 @@
+{
+  "testCaseName": "Quick Sort",
+  "wrongStructure": false,
+  "modelName": "gpt-5.2",
+  "modelFrom": "api",
+  "timeCost": 9.19,
+  "testCaseOutput": "// 江湖传闻有一门快意分金断玉的分阵奇功，能令群雄列队，强弱分明\nfunction quickSort(arr) {\n  // 若来者寥寥不过一二人，便无需动刀动剑，各自归位便是\n  if (arr.length <= 1) return arr;\n  \n  // 先请队首那位当“定海神针”，一言既出，群侠皆以此为尺\n  const pivot = arr[0];\n  // 左营收纳不及针锋者，右营容纳不逊其势者，泾渭自此分清\n  const left = [];\n  const right = [];\n  \n  // 众人自第二位起逐一过招，或拜入左营，或投向右营，恩怨当场了断\n  for (let i = 1; i < arr.length; i++) {\n    // 若此人气势稍逊，便退一步入左营，免得与针锋硬撼\n    if (arr[i] < pivot) {\n      left.push(arr[i]);\n    } else {\n      // 若此人不肯低头，便昂然入右营，他日再与诸强一决高下\n      right.push(arr[i]);\n    }\n  }\n  \n  // 左营先行洗练再出、针锋居中镇场、右营随后淬火重生——三方合一，江湖自成秩序\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}\n",
+  "inputTokensCost": 0.0092365,
+  "outputTokensCost": 0.037926,
+  "wuxiaKeywords": 9,
+  "codeCoverage": 10,
+  "styleConsistency": 9,
+  "readability": 8,
+  "creativity": 9
+}

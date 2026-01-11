@@ -1,0 +1,15 @@
+{
+  "testCaseName": "Quick Sort",
+  "wrongStructure": false,
+  "modelName": "gpt-5.2",
+  "modelFrom": "api",
+  "timeCost": 9.1,
+  "testCaseOutput": "// 此门绝学名曰“疾风分流”，专为江湖乱石排阵而生，使群雄各归其位\nfunction quickSort(arr) {\n  // 若来者寥寥，不过一二之数，便无需拔剑，原样放行，留其本真\n  if (arr.length <= 1) return arr;\n  \n  // 先立一位“定海神针”为盟主，以其气魄镇场，号令群侠分道而行\n  const pivot = arr[0];\n  // 左为“青锋堂”，收纳愿俯首于盟主威势之辈\n  const left = [];\n  // 右为“赤炎殿”，聚拢不肯低眉、与盟主并肩争锋之人\n  const right = [];\n  \n  // 自第二位起逐一过招，刀光剑影间分辨忠邪强弱，各赴其门\n  for (let i = 1; i < arr.length; i++) {\n    // 若其气机弱于盟主，便退入青锋堂，甘作前锋\n    if (arr[i] < pivot) {\n      left.push(arr[i]);\n    } else {\n      // 若其不弱于盟主，便投奔赤炎殿，誓与群雄争高下\n      right.push(arr[i]);\n    }\n  }\n  \n  // 待两堂各自闭关再炼，终以盟主居中一喝，群侠按位归阵，江湖自此大定\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}\n",
+  "inputTokensCost": 0.0092365,
+  "outputTokensCost": 0.0392,
+  "wuxiaKeywords": 9,
+  "codeCoverage": 10,
+  "styleConsistency": 9,
+  "readability": 8,
+  "creativity": 9
+}

@@ -1,21 +1,17 @@
-import { processCodeFile, cli } from "./processCodeFile.js";
-import { RunnableSequence } from "@langchain/core/runnables";
-import { chain1, chain2, chain3 } from "./chain.js";
+import { processCodeFile, cli } from "./processCode.js";
+import { getChainList } from "./chain.js";
+import { Ollama } from "@langchain/ollama";
+
+// 初始化模型
+const llm = new Ollama({
+  model: "qwen2.5:7b",
+  temperature: 1.5, // 高温，降低概论，提高多样性
+  frequency_penalty: 1, // 降低已出现token的再次出现概率，增加表达方式多样性
+  verbose: true, // 打印模型输出
+});
 
 const { whichChain, filePath } = cli();
 
-//1、从命令行参数获取 whichChain 和 filePath
-// 例如：node index.js 1 example.js
-// whichChain = "1", filePath = "example.js"
-const chain = [chain1, chain2, chain3][whichChain - 1];
-// 2、根据 whichChain 选择对应的 chain
-// whichChain = "1" → chain = chain1
-// whichChain = "2" → chain = chain2
-// whichChain = "3" → chain = chain3
+const runnable = getChainList(llm)[whichChain - 1];
 
-// 3、将 chain 转换为可执行的 RunnableSequence
-const runnable = RunnableSequence.from(chain);
-
-// 4、使用 runnable 处理文件
-// processCodeFile(filePath, runnable) 处理代码文件，filePath 是文件路径，runnable 是可执行的 RunnableSequence
 processCodeFile(filePath, runnable);

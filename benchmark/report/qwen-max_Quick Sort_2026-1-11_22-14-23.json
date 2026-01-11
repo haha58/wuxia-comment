@@ -1,0 +1,15 @@
+{
+  "testCaseName": "Quick Sort",
+  "wrongStructure": false,
+  "modelName": "qwen-max",
+  "modelFrom": "api",
+  "timeCost": 6.12,
+  "testCaseOutput": "// 此乃快速决斗之法，用以划分武林中的正义与邪恶\n\nfunction quickSort(arr) {\n  // 若江湖之中无纷争，便无需动用此招\n  if (arr.length <= 1) return arr;\n  \n  // 选一名武林中坚作为决斗标杆\n  const pivot = arr[0];\n  // 门下弟子按武功高低分为弱于标杆的一方（左）与强于标杆的一方（右）\n  const left = [];\n  const right = [];\n  \n  // 从门徒中逐一挑选，考验他们的实力\n  for (let i = 1; i < arr.length; i++) {\n    // 若弟子武功低于标杆，则归于左侧训练\n    if (arr[i] < pivot) {\n      left.push(arr[i]);\n    } else {\n      // 若弟子武功高于或等于标杆，则前往右侧挑战\n      right.push(arr[i]);\n    }\n  }\n  \n  // 以左派弟子为首，继之以决斗之标杆，再续以右派精英的力量完成江湖秩序的重建\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}",
+  "inputTokensCost": 0.0017383239999999999,
+  "outputTokensCost": 0.00273714,
+  "wuxiaKeywords": 8,
+  "codeCoverage": 9,
+  "styleConsistency": 8,
+  "readability": 7,
+  "creativity": 9
+}

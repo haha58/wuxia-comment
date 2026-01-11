@@ -1,0 +1,15 @@
+{
+  "testCaseName": "Quick Sort",
+  "wrongStructure": false,
+  "modelName": "qwen-max-latest",
+  "modelFrom": "api",
+  "timeCost": 13.21,
+  "testCaseOutput": "function quickSort(arr) {\n  // 少侠初入江湖，面前仅余一位侠客，无需再分。\n  if (arr.length <= 1) return arr;\n\n  // 定下一侠为「枢机侠」，以此分立左右阵营。\n  const pivot = arr[0];\n  const left = [];\n  const right = [];\n\n  // 众多江湖游侠闻声而来，逐一较量，\n  // 凡功力不及「枢机侠」者，归列左阵，\n  // 其余则赴右阵，形成天地两仪。\n  for (let i = 1; i < arr.length; i++) {\n    if (arr[i] < pivot) {\n      left.push(arr[i]);\n    } else {\n      right.push(arr[i]);\n    }\n  }\n\n  // 武林群雄左右列阵毕，\n  // 前赴后继重排序列，\n  // 以天罡北斗之势汇于一处，天下一统。\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}",
+  "inputTokensCost": 0.0017383239999999999,
+  "outputTokensCost": 0.0025834759999999995,
+  "wuxiaKeywords": 9,
+  "codeCoverage": 10,
+  "styleConsistency": 9,
+  "readability": 8,
+  "creativity": 9
+}
