@@ -1,6 +1,7 @@
 import { PromptTemplate } from "@langchain/core/prompts";
 
 // 最原始的prompt，没有明确需求
+//PromptTemplate.fromTemplate() 是一个静态工厂方法，用于创建一个 PromptTemplate 实例（可复用模板），在 chain 中使用 invoke() 填充变量
 export const prompt1_origin = PromptTemplate.fromTemplate(
   `请根据以下代码的特点，用武侠故事情节为代码添加注释
   
@@ -9,6 +10,15 @@ export const prompt1_origin = PromptTemplate.fromTemplate(
   {format_instructions}
   `
 );
+
+// 例如：
+// 模板
+// const template = "你好 {name}，今天是 {date}"
+
+// 填充变量
+// template.invoke({ name: "张三", date: "2024-01-01" })
+// 结果: "你好 张三，今天是 2024-01-01"
+
 
 // 明确需求的prompt
 export const prompt2_clarification = PromptTemplate.fromTemplate(`

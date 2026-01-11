@@ -19,16 +19,23 @@ const llm = new Ollama({
 });
 
 // 创建输出解析器
+// fromZodSchema 是一个静态工厂方法，用于创建一个 StructuredOutputParser 实例，
+// 步骤 2: 使用 fromZodSchema 创建解析器, 接收 Zod Schema 作为参数
 const outputParser = StructuredOutputParser.fromZodSchema(
+  //步骤 1: 定义 Schema
+  //2、z.object({}) 定义了输出数据的结构，使用 Zod 的 schema 来描述期望的输出格式。
   z.object({
     code: z.string().describe("拥有武侠风格注释的完整代码"),
   })
 );
 
-// 最后一步的 runnable
+// 最后一步的 runnable   --结构化输出
 async function runnableOutputParser(input) {
-  // 解析输出以获取纯代码内容
+  // 步骤 4: 解析 LLM 的响应  解析输出以获取纯代码内容（解析 LLM 的响应，提取结构化数据。）
+
+  // input.annotatedCode = '{"code": "// 江湖第一剑法\\nfunction..."}';
   const parsed = await outputParser.parse(input.annotatedCode);
+  //parsed = { code: "// 江湖第一剑法\nfunction..." }
 
   // 确保返回的代码是字符串
   if (typeof parsed.code !== "string") {
@@ -40,12 +47,25 @@ async function runnableOutputParser(input) {
 
 export const chain1 = [
   {
+    //本轮流程
+    // annotatedCode 是输出字段名（会出现在下一步的 input.annotatedCode 中）
     annotatedCode: (input) =>
+      //步骤 2.1: prompt1_origin 是一个模板
+      //步骤 2.2: .pipe(llm) 将模板连接到 LLM
+      //步骤 2.3: .invoke({ code: ..., format_instructions: ... })：执行调用，传入变量填充模板
       prompt1_origin.pipe(llm).invoke({
         code: input.code,
+        //步骤 3: 生成格式指令（用于 prompt）：将 Zod Schema 转换成文本指令，插入到提示词中，指导 LLM 按结构化格式输出。
         format_instructions: outputParser.getFormatInstructions(),
+        // 步骤 2.4: .invoke执行完后，/*  */LLM 处理填充后的 prompt，返回响应
+        // 输出类似：
+        // "请按照以下 JSON 格式输出：
+        //  {
+        //    \"code\": \"拥有武侠风格注释的完整代码\"
+        //  }"
       }),
   },
+  // 步骤 5: 返回的结果会被放在 input.annotatedCode 中，传递给下一个步骤（runnableOutputParser）
   runnableOutputParser,
 ];
 
