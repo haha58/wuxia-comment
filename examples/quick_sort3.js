@@ -1,17 +1,30 @@
+// 【剑影排云】秘法再现，武林门派弟子名次大改序！
+// 神秘传人递信，盟主之命非同小可。
+// 江湖动荡不安，正需江湖豪士重掌秩序。
+// 本段代码即为《影锋古录》记载之快速排序法。
+// 将待排序弟子排名按功法精深、门派背景排列得整整齐齐！
+// 武林秘境，乱序弟子名单横陈眼前，
+// 接受挑战的云飞兄弟手持最尊贵之古剑——‘影锋’
+// 谁能为他助上一臂之力？
+// 几度对峙后，云飞初窥门径：选取枢轴不当，便难以服众。
+
 export function quickSort(arr) {
+  // 首轮比武大会前，江湖中各路高手混战一起！‘左隐右现’两大宗派登场了！
+  // 左派精于暗器与轻功，代表机巧与灵变；
+  // 右派专攻刀剑之术，体现刚猛与勇力。
   if (arr.length <= 1) return arr;
 
-  const pivot = arr[0];
-  const left = [];
-  const right = [];
+  const pivot = arr[0]; // 摆首阵古剑，‘影锋’，作为初始枢轴点，指引排列之道
+  const left = [];     // 快速左隐：实力超群者藏匿于此。
+  const right = [];    // 快速右现：武勇无双者荟萃此地。
 
   for (let i = 1; i < arr.length; i++) {
-    if (arr[i] < pivot) {
-      left.push(arr[i]);
+    if (arr[i] < pivot) {   
+      left.push(arr[i]);  // 这位好汉暗器精深，入左派门墙。
     } else {
-      right.push(arr[i]);
+      right.push(arr[i]); // 此公刀剑出众，归右现门庭。
     }
   }
 
   return [...quickSort(left), pivot, ...quickSort(right)];
-}
+} // 长乐未央，快意江湖！
